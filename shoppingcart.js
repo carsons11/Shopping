@@ -119,8 +119,9 @@ buttons.forEach((button)=>
     listItems.forEach(cart =>{
         if(nextItem === cart){
             const change = document.querySelector(`#${nextItem}`)
+            console.log(change)
             change.dataset.amount ++
-            change.textContent= `${nextItem} $${nextPrice} x${change.dataset.amount}`  
+            change.textContent= `${nextItem} $${nextPrice} x ${change.dataset.amount}`  
             change.insertAdjacentHTML("beforeend", `<button id="remove">x</button> `)
             dupeItems = true
             const newTotal = document.querySelector('.total-title');
