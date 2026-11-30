@@ -22,7 +22,7 @@ shop = [
     { name: "Compound V", origin: "The Boys", cost: Math.floor(Math.random() * 9999), image: `Compound-V.png` },
 ]
 
-cart = { items: [], price: 0 }
+cart = {items:[],price:0}
 
 /* function ShoppingCart(){
     shop.forEach(shop => {i=1; console.log(`${shop.name}: ${shop.cost} lego studs`)})
@@ -84,7 +84,6 @@ function inject() {
         <img class="img" src="img/${shop.image}" alt="Doesn't work">
         <button class="btn">Add to Cart</button>
         </div>`)
-
     });
     const subtotal = document.querySelector(".total");
     subtotal.insertAdjacentHTML("beforeend", `<p class="total-title">Subtotal: $${cart.price}</p>`)
@@ -109,18 +108,16 @@ inject();
 
     })
 ); */
-const buttons = document.querySelectorAll("button");
+const buttons = document.querySelectorAll(".btn");
 buttons.forEach((button)=>
   button.addEventListener("click",function(event){
     const nextItem = (event.target.closest(".card").getAttribute("data-item"));
     const nextPrice = (event.target.closest(".card").getAttribute("data-cost"));
     cart.price += parseInt(nextPrice)
     listItems = cart.items
-    console.log(listItems)
     dupeItems = false
     listItems.forEach(cart =>{
         if(nextItem === cart){
-            console.log('dupe')
             const change = document.querySelector(`#${nextItem}`)
             change.dataset.amount ++
             change.textContent= `${nextItem} $${nextPrice} x${change.dataset.amount}`  
@@ -129,11 +126,11 @@ buttons.forEach((button)=>
             const newTotal = document.querySelector('.total-title');
             newTotal.textContent = `Subtotal: $${cart.price}`;
         } else{
-            console.log('not dupe')
+
     }})
   if(dupeItems === false){
-    const x = document.querySelector(".cart");
-    x.insertAdjacentHTML("beforeend",
+    const insideCart = document.querySelector(".cart");
+    insideCart.insertAdjacentHTML("beforeend",
         `<p id="${nextItem}" data-buy="${nextItem}" data-amount=1> ${nextItem} $${nextPrice}
         <button id="remove">x</button> </p>`)
     const newTotal = document.querySelector('.total-title');
@@ -146,22 +143,18 @@ couponchecker = 0
 document.querySelector("form").addEventListener("submit", function (event) {
     event.preventDefault();
     let y = document.querySelector("#coupon");
-    let z = document.querySelector(".discount-box");
-    console.log(y.value);
-    if (y.value !== "typicalgamer" & y.value !== "lebron") {
-        z.insertAdjacentHTML("beforeend",
-        `<p class="Discount-applied">Invalid discount</p>`)
+    let w = document.querySelector(".discount-applied")
+    if (y.value.toLowerCase() !== "typicalgamer" & y.value.toLowerCase() !== "lebron") {
+        w.textContent = "Invalid discount"
         y.value = "";
     } 
-    else if (y.value === "typicalgamer" || y.value === "lebron") {   
+    else if (y.value.toLowerCase() === "typicalgamer" || y.value.toLowerCase() === "lebron") {   
         if (couponchecker >= 1){
-            z.insertAdjacentHTML("beforeend",
-            `<p class="Discount-applied">You can only apply one discount</p>`)
+            w.textContent = "You can only apply one discount"
             y.value = "";
         }
         else {      
-            z.insertAdjacentHTML("beforeend",
-            `<p class="Discount-applied">Discount has been applied</p>`)
+            w.textContent = "Discount has been applied"
             couponchecker += 1
             y.value = "";
         }       
