@@ -118,7 +118,7 @@ buttons.forEach((button)=>
     dupeItems = false
     listItems.forEach(cart =>{
         if(nextItem === cart){
-            const change = document.querySelector(`#${nextItem}`)
+            const change = document.getElementById(nextItem)
             console.log(change)
             change.dataset.amount ++
             change.textContent= `${nextItem} $${nextPrice} x ${change.dataset.amount}`  
