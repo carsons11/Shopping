@@ -126,9 +126,7 @@ buttons.forEach((button)=>
         change.insertAdjacentHTML("beforeend", `<button id="remove" >x</button> `)
         dupeItems = true
     }
-    removeButton();
-    }
-)
+    })
   if(dupeItems === false){
     const insideCart = document.querySelector(".cart");
     insideCart.insertAdjacentHTML("beforeend",
@@ -160,7 +158,7 @@ function removeButton(){
             if(change.dataset.amount <=0){
                 change.remove()
                 newTotal.textContent = `Subtotal: $${cart.price}`;
-                cart.items.remove(`${removeItem}`)
+                cart.items = cart.items.filter(name => name !== removeItem);
                 }
             }})
     }));
