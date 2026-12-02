@@ -133,8 +133,8 @@ buttons.forEach((button)=>
   if(dupeItems === false){
     const insideCart = document.querySelector(".cart");
     insideCart.insertAdjacentHTML("beforeend",
-        `<p class = "select" id="${nextItem}" data-buy="${nextItem}" data-amount=1> ${nextItem} $${nextPrice}
-        <button id="remove">x</button> </p>`)
+        `<p  id="${nextItem}" data-buy="${nextItem}" data-price="${nextPrice}" data-amount=1> ${nextItem} $${nextPrice}
+        <button id="remove" class = "select">x</button> </p>`)
     const newTotal = document.querySelector('.total-title');
     newTotal.textContent = `Subtotal: $${cart.price}`;
     cart.items.push(`${nextItem}`)
@@ -147,16 +147,16 @@ document.querySelector("form").addEventListener("submit", function (event) {
     let y = document.querySelector("#coupon");
     let w = document.querySelector(".discount-applied")
     if (y.value.toLowerCase() !== "typicalgamer" & y.value.toLowerCase() !== "lebron") {
-        w.textContent = "Invalid discount"
+        w.textContent = "Invalid discount!"
         y.value = "";
     } 
     else if (y.value.toLowerCase() === "typicalgamer" || y.value.toLowerCase() === "lebron") {   
         if (couponchecker >= 1){
-            w.textContent = "You can only apply one discount"
+            w.textContent = "You can only apply one discount!"
             y.value = "";
         }
         else {      
-            w.textContent = "Discount has been applied"
+            w.textContent = "Discount has been applied!"
             couponchecker += 1
             y.value = "";
         }       
@@ -164,12 +164,13 @@ document.querySelector("form").addEventListener("submit", function (event) {
 }
 )
 function removeButton(){
-    const remove = document.querySelector("#remove");
+    const remove = document.querySelectorAll(".select");
     remove.forEach((button)=>
     button.addEventListener("click",function(event){
         const removeItem = (event.target.closest(".select").getAttribute("data-buy"));
         const removeAmount = (event.target.closest(".select").getAttribute("data-amount"));
-        cart.price -= parseInt(removeAmount)
+        const removePrice = (event.target.closest(".select").getAttribute("data-price"));
+        cart.price -= parseInt(removePrice)
         listItems = cart.items
         dupeItems = false
         const newTotal = document.querySelector('.total-title');
@@ -185,10 +186,10 @@ function removeButton(){
         }})
     if(dupeItems === false){
         const insideCart = document.getElementById(removeItem);
-        insideCart.remove
+        insideCart.remove()
         const newTotal = document.querySelector('.total-title');
         newTotal.textContent = `Subtotal: $${cart.price}`;
-        cart.items.push(`${nextItem}`)
+        cart.items.remove(`${nextItem}`)
         }}));
 }
 
