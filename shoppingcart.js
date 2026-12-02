@@ -114,7 +114,6 @@ buttons.forEach((button)=>
     const nextItem = (event.target.closest(".card").getAttribute("data-item"));
     const nextPrice = (event.target.closest(".card").getAttribute("data-cost"));
     cart.price += parseInt(nextPrice)
-    console.log(cart.price)
     listItems = cart.items
     dupeItems = false
     const newTotal = document.querySelector('.total-title');
@@ -124,7 +123,7 @@ buttons.forEach((button)=>
         const change = document.getElementById(nextItem)    
         change.dataset.amount ++
         change.textContent= `${nextItem} $${nextPrice} x ${change.dataset.amount}`  
-        change.insertAdjacentHTML("beforeend", `<button id="remove">x</button> `)
+        change.insertAdjacentHTML("beforeend", `<button id="remove" >x</button> `)
         dupeItems = true
     }
     removeButton();
@@ -133,13 +132,39 @@ buttons.forEach((button)=>
   if(dupeItems === false){
     const insideCart = document.querySelector(".cart");
     insideCart.insertAdjacentHTML("beforeend",
-        `<p  id="${nextItem}" data-buy="${nextItem}" data-price="${nextPrice}" data-amount=1> ${nextItem} $${nextPrice}
-        <button id="remove" class = "select">x</button> </p>`)
+        `<p class = "select" id="${nextItem}" data-buy="${nextItem}" data-price="${nextPrice}" data-amount=1> ${nextItem} $${nextPrice}
+        <button id="remove" >x</button> </p>`)
     const newTotal = document.querySelector('.total-title');
     newTotal.textContent = `Subtotal: $${cart.price}`;
     cart.items.push(`${nextItem}`)
+    removeButton();
     }}));
 
+function removeButton(){
+    const remove = document.querySelectorAll(".select");
+    remove.forEach((button)=>
+    button.addEventListener("click",function(event){
+        const removeItem = (event.target.closest(".select").getAttribute("data-buy"));
+        console.log(removeItem)
+        const removePrice = (event.target.closest(".select").getAttribute("data-price"));
+        cart.price -= parseInt(removePrice)
+        listItems = cart.items
+        const newTotal = document.querySelector('.total-title');
+        newTotal.textContent = `Subtotal: $${cart.price}`;
+        listItems.forEach(cart =>{
+            if(removeItem === cart){
+                const change = document.getElementById(removeItem)
+                change.dataset.amount --
+                change.textContent= `${removeItem} $${removePrice} x ${change.dataset.amount}`  
+                change.insertAdjacentHTML("beforeend", `<button id="remove">x</button> `)
+            if(change.dataset.amount <=0){
+                change.remove()
+                newTotal.textContent = `Subtotal: $${cart.price}`;
+                cart.items.remove(`${removeItem}`)
+                }
+            }})
+    }));
+}
 
 couponchecker = 0
 document.querySelector("form").addEventListener("submit", function (event) {
@@ -163,35 +188,7 @@ document.querySelector("form").addEventListener("submit", function (event) {
     }
 }
 )
-function removeButton(){
-    const remove = document.querySelectorAll(".select");
-    remove.forEach((button)=>
-    button.addEventListener("click",function(event){
-        const removeItem = (event.target.closest(".select").getAttribute("data-buy"));
-        const removeAmount = (event.target.closest(".select").getAttribute("data-amount"));
-        const removePrice = (event.target.closest(".select").getAttribute("data-price"));
-        cart.price -= parseInt(removePrice)
-        listItems = cart.items
-        dupeItems = false
-        const newTotal = document.querySelector('.total-title');
-        newTotal.textContent = `Subtotal: $${cart.price}`;
-        listItems.forEach(cart =>{
-            if(removeItem === cart){
-                const change = document.getElementById(removeItem)    
-                change.dataset.amount --
-                change.textContent= `${removeItem} $${removeAmount} x ${change.dataset.amount}`  
-                change.insertAdjacentHTML("beforeend", `<button id="remove">x</button> `)
-                dupeItems = true
-            } else{
-        }})
-    if(dupeItems === false){
-        const insideCart = document.getElementById(removeItem);
-        insideCart.remove()
-        const newTotal = document.querySelector('.total-title');
-        newTotal.textContent = `Subtotal: $${cart.price}`;
-        cart.items.remove(`${nextItem}`)
-        }}));
-}
+
 
 
 
