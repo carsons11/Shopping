@@ -143,7 +143,6 @@ function removeButton(){
     remove.forEach((button)=>
     button.addEventListener("click",function(event){
         const removeItem = (event.target.closest(".select").getAttribute("data-buy"));
-        console.log(removeItem)
         const removePrice = (event.target.closest(".select").getAttribute("data-price"));
         cart.price -= parseInt(removePrice)
         listItems = cart.items
