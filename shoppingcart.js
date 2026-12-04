@@ -77,7 +77,8 @@ y.textContent="Hello World"; */
 function inject() {
     const cardmenu = document.querySelector(".cardsmenu");
     shop.forEach(shop => {
-        cardmenu.insertAdjacentHTML("beforeend", ` <div class="card" data-item="${shop.name}" data-cost="${shop.cost}">
+        stockNumber = Math.round(Math.random()*10)
+        cardmenu.insertAdjacentHTML("beforeend", ` <div class="card" data-item="${shop.name}" data-cost="${shop.cost}" data-stock="${stockNumber}">
         <h2 class="title">${shop.name}</h2>
         <p class="desc">${shop.origin}</p>
         <p class="price">$: ${shop.cost}</p>        
@@ -174,13 +175,11 @@ document.querySelector("form").addEventListener("submit", function (event) {
     event.preventDefault();
     let y = document.querySelector("#coupon");
     let w = document.querySelector(".discount-applied")
-    if (y.value.toLowerCase() !== "typicalgamer" & y.value.toLowerCase() !== "lebron") {
+    if (y.value.toLowerCase() !== "typicalgamer" & y.value.toLowerCase() !== "lebron" & y.value.toLowerCase() !== "piratetoken") {
         w.textContent = "Invalid discount!"
         y.value = "";
-        newList = cart.items
-        console.log(newList)
     } 
-    else if (y.value.toLowerCase() === "typicalgamer" || y.value.toLowerCase() === "lebron") {   
+    else if (y.value.toLowerCase() === "typicalgamer" || y.value.toLowerCase() === "lebron" || y.value.toLowerCase() === "piratetoken") {   
         if (couponchecker >= 1){
             w.textContent = "You can only apply one discount!"
             y.value = "";
