@@ -157,7 +157,13 @@ function removeButton(){
             if(change.dataset.amount <=0){
                 change.remove()
                 newTotal.textContent = `Subtotal: $${cart.price}`;
-                cart.items = cart.items.filter(name => name !== removeItem);
+                newList = cart.items
+                console.log(newList)
+                const index = newList.indexOf(removeItem);
+                if (index !== -1){
+                    newList.splice(index,1);
+                }
+                cart.items = newList
                 }
             }})
     }));
@@ -171,6 +177,8 @@ document.querySelector("form").addEventListener("submit", function (event) {
     if (y.value.toLowerCase() !== "typicalgamer" & y.value.toLowerCase() !== "lebron") {
         w.textContent = "Invalid discount!"
         y.value = "";
+        newList = cart.items
+        console.log(newList)
     } 
     else if (y.value.toLowerCase() === "typicalgamer" || y.value.toLowerCase() === "lebron") {   
         if (couponchecker >= 1){
@@ -191,7 +199,6 @@ document.querySelector("form").addEventListener("submit", function (event) {
 
 
 
-  
 
 
 
