@@ -148,8 +148,8 @@ function removeButton(){
         listItems = cart.items
         const newTotal = document.querySelector('.total-title');
         newTotal.textContent = `Subtotal: $${cart.price}`;
-        listItems.forEach(cart =>{
-            if(removeItem === cart){
+        listItems.forEach(item =>{
+            if(removeItem === item){
                 const change = document.getElementById(removeItem)
                 change.dataset.amount --
                 change.textContent= `${removeItem} $${removePrice} x ${change.dataset.amount}`  
