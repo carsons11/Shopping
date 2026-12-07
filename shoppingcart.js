@@ -24,66 +24,18 @@ shop = [
 
 cart = {items:[],price:0}
 
-/* function ShoppingCart(){
-    shop.forEach(shop => {i=1; console.log(`${shop.name}: ${shop.cost} lego studs`)})
-}
-
-function Add(x){
-    shop.forEach(function(shop){
-        if (x===shop.name){
-            cart.x = cart
-        }
-    })
-}
-Add("Megatron")
-Add("Gravity Gun")
-
-function Remove(y){
-    cart.forEach(function(cart){
-        if (y===cart){
-            delete cart[y]
-        }
-    })
-}
-Remove("Megatron")
-console.log(cart)
-
-function Filter(){}
-
-function Total(){}  */
-
-
-/* console.log("test");
- */
-/* let x = document.querySelector(".box");
-console.log(x.parentElement);
-x.style.backgroundColor = "rgb(255,255,0)";
-
-const y = document.getElementById("color");
-y.style.backgroundColor = "rgb(0,255,0)";
-
-y.textContent="Hello World"; */
-
-/* function getRGB(){
-    let r = Math.floor(Math.random()* 256);
-    let g = Math.floor(Math.random()* 256);
-    let b = Math.floor(Math.random()* 256);
-    const box = document.querySelector(".box");
-    box.style.backgroundColor = `rgb(${r},${g},${b})`
-    header.textContent = `rgb(${r},${g},${b})`;
-} */
-
 
 function inject() {
     const cardmenu = document.querySelector(".cardsmenu");
     shop.forEach(shop => {
-        stockNumber = Math.round(Math.random()*10)
+        stockNumber = Math.round((Math.random()*16)+3)
         cardmenu.insertAdjacentHTML("beforeend", ` <div class="card" data-item="${shop.name}" data-cost="${shop.cost}" data-stock="${stockNumber}">
         <h2 class="title">${shop.name}</h2>
         <p class="desc">${shop.origin}</p>
         <p class="price">$: ${shop.cost}</p>        
         <img class="img" src="img/${shop.image}" alt="Doesn't work">
         <button class="btn">Add to Cart</button>
+        <p class="stock">$: ${shop.stock}</p>   
         </div>`)
     });
     const subtotal = document.querySelector(".total");
@@ -91,29 +43,14 @@ function inject() {
 }
 inject();
 
-/* const buttons = document.querySelectorAll(".btn"); */
-//make sure to use a class instead
-/* console.log(buttons); */
-/* buttons.forEach((button) =>
-    button.addEventListener("click", function (event) {
-        const nextitem = (event.target.closest(".card").getAttribute("data-item"));
-        const nextprice = (event.target.closest(".card").getAttribute("data-cost"));
-        cart.items += ` ${nextitem}`
-        cart.price += parseInt(nextprice)
-        const x = document.querySelector(".cart");
-        x.insertAdjacentHTML("beforeend",
-            `<p class="item">${nextitem} $${nextprice}
-        <button id="remove">x</button> </p>`)
-        const newTotal = document.querySelector('.total-title');
-        newTotal.textContent = `Subtotal: $${cart.price}`;
-
-    })
-); */
 const buttons = document.querySelectorAll(".btn");
 buttons.forEach((button)=>
   button.addEventListener("click",function(event){
     const nextItem = (event.target.closest(".card").getAttribute("data-item"));
     const nextPrice = (event.target.closest(".card").getAttribute("data-cost"));
+    const nextStock = (event.target.closest(".card").getAttribute("data-stock"));
+    const current = document.querySelector(`#M${nextItem}`)
+    if (current.dataset.stock > 0){
     cart.price += parseInt(nextPrice)
     listItems = cart.items
     dupeItems = false
@@ -137,7 +74,9 @@ buttons.forEach((button)=>
     newTotal.textContent = `Subtotal: $${cart.price}`;
     cart.items.push(`${nextItem}`)
     removeButton();
-    }}));
+    }}
+    current.dataset.stock --
+    }));
 
 function removeButton(){
     const remove = document.querySelectorAll(".select");
