@@ -22,7 +22,7 @@ shop = [
     { name: "Compound V", origin: "The Boys", cost: Math.floor(Math.random() * 9999), image: `Compound-V.png`, category: "Comics"},
 ]
 
-cart = {items:[],price:0}
+cart = {items:[],price:0, discount: 0}
 
 
 function inject() {
@@ -53,8 +53,9 @@ buttons.forEach((button)=>
     cart.price += parseInt(nextPrice)
     listItems = cart.items
     dupeItems = false
-    const newTotal = document.querySelector('.total-title');
-    newTotal.textContent = `Subtotal: $${cart.price}`;
+    /* const newTotal = document.querySelector('.total-title');
+    newTotal.textContent = `Subtotal: $${cart.price}`; */
+    updateTotal()
     listItems.forEach(cart =>{
     if(nextItem === cart){
         const change = document.getElementById(nextItem)    
@@ -69,8 +70,6 @@ buttons.forEach((button)=>
     insideCart.insertAdjacentHTML("beforeend",
         `<p class = "select" id="${nextItem}" data-buy="${nextItem}" data-price="${nextPrice}" data-amount=1> ${nextItem} $${nextPrice}
         <button id="remove" >x</button> </p>`)
-    const newTotal = document.querySelector('.total-title');
-    newTotal.textContent = `Subtotal: $${cart.price}`;
     cart.items.push(`${nextItem}`)
     removeButton();
     }
@@ -88,8 +87,9 @@ function removeButton(){
         const removePrice = (event.target.closest(".select").getAttribute("data-price"));
         cart.price -= parseInt(removePrice)
         listItems = cart.items
-        const newTotal = document.querySelector('.total-title');
-        newTotal.textContent = `Subtotal: $${cart.price}`;
+        /* const newTotal = document.querySelector('.total-title');
+        newTotal.textContent = `Subtotal: $${cart.price}`; */
+        updateTotal();
         listItems.forEach(item =>{
             if(removeItem === item){
                 const change = document.getElementById(removeItem)
@@ -98,9 +98,7 @@ function removeButton(){
                 change.insertAdjacentHTML("beforeend", `<button id="remove">x</button> `)
             if(change.dataset.amount <=0){
                 change.remove()
-                newTotal.textContent = `Subtotal: $${cart.price}`;
                 newList = cart.items
-                console.log(newList)
                 const index = newList.indexOf(removeItem);
                 if (index !== -1){
                     newList.splice(index,1);
@@ -122,7 +120,7 @@ document.querySelector("form").addEventListener("submit", function (event) {
     event.preventDefault();
     let y = document.querySelector("#coupon");
     let w = document.querySelector(".discount-applied")
-    if (y.value.toLowerCase() !== "typicalgamer" & y.value.toLowerCase() !== "lebron" & y.value.toLowerCase() !== "piratetoken") {
+    if (y.value.toLowerCase() !== "typicalgamer" && y.value.toLowerCase() !== "lebron" && y.value.toLowerCase() !== "piratetoken") {
         w.textContent = "Invalid discount!"
         y.value = "";
     } 
@@ -135,9 +133,8 @@ document.querySelector("form").addEventListener("submit", function (event) {
             w.textContent = "Discount has been applied! 20 percent off!"
             couponchecker += 1
             y.value = "";
-            cart.price = (cart.price * 0.80)
-            const newTotal = document.querySelector('.total-title');
-            newTotal.textContent = `Subtotal: $${cart.price}`;
+            cart.discount = 0.2
+            updateTotal();
         }       
     }
 }
@@ -163,4 +160,8 @@ function filterByCat(category) {
   });
 }
 
-
+function updateTotal(){
+    const newTotal = document.querySelector('.total-title');
+    const finalTotal = cart.price * (1-cart.discount)
+    newTotal.textContent = `Subtotal: $${finalTotal.toFixed(2)}`;
+}
